@@ -32,6 +32,10 @@ app.post('/', (req, res) => {
 
 // Start the server
 const port = process.env.PORT || 3000;
-app.listen(port, () => {
-    console.log(`server is up and running on port: ${port}`);
-});
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log(`server is up and running on port: ${port}`);
+    });
+}
+
+module.exports = app;

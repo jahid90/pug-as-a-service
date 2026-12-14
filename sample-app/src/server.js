@@ -1,6 +1,7 @@
 const axios = require('axios');
 const express = require('express');
 const fs = require('fs');
+const path = require('path');
 
 const app = express();
 
@@ -8,14 +9,15 @@ app.get('/hello', async (req, res) => {
 
     try {
 
-        const viewTemplate = fs.readFileSync('src/views/hello.pug', 'utf8');
+        const viewTemplate = fs.readFileSync(path.join(__dirname, 'views', 'hello.pug'), 'utf8');
         console.log(viewTemplate);
         const data = {
             welcomeMessage: 'Welcome to Pug-as-a-Service',
             hail: 'SaaS'
         }
 
-        const response = await axios.post('http://pug-service/', { template: viewTemplate, data });
+        const pugServiceUrl = process.env.PUG_SERVICE_URL || 'http://pug-service/';
+        const response = await axios.post(pugServiceUrl, { template: viewTemplate, data });
 
         res.send(response.data);
     
@@ -26,6 +28,10 @@ app.get('/hello', async (req, res) => {
 })
 
 const port = process.env.PORT || 3000;
-app.listen(port, () => {
-    console.log(`Server is up and running on port: ${port}`);
-});
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log(`Server is up and running on port: ${port}`);
+    });
+}
+
+module.exports = app;
