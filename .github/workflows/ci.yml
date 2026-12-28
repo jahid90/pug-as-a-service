@@ -20,3 +20,5 @@ jobs:
       - name: Test sample-app
         working-directory: ./sample-app
         run: yarn install --frozen-lockfile && yarn test
+      - name: Run E2E tests
+        run: node --test test/e2e.test.js
