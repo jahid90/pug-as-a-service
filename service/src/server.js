@@ -31,10 +31,13 @@ app.post('/', (req, res) => {
 });
 
 // Start the server
-const port = process.env.PORT || 3000;
+const port =
+    process.env.PORT === undefined || process.env.PORT === ''
+        ? 3000
+        : Number(process.env.PORT);
 if (require.main === module) {
-    app.listen(port, () => {
-        console.log(`server is up and running on port: ${port}`);
+    const server = app.listen(port, () => {
+        console.log(`server is up and running on port: ${server.address().port}`);
     });
 }
 
